@@ -2,13 +2,13 @@
 
 |---|---|
 
-| Projectnaam | Naam van je project |
+| Projectnaam | Slimmemeterkast |
 
-| Auteur | Jouw naam en studentnummer |
+| Auteur | Ali Al Khafaji en 1094276 |
 
-| Cursus | Naam en cursuscode |
+| Cursus | TINTSW01 – Thema Software |
 
-| Projectbeschrijving | Wat doet jouw slimme meter? |
+| Projectbeschrijving | Het doel van dit project is het ontwikkelen van een slimme-meterkast die meetgegevens verzamelt, verwerkt en weergeeft. Hierbij wordt gebruikgemaakt van de ATtiny85, ESP32 en Java. |
 
-| Mappenstructuur | Welke bestanden staan in welke mappen? |
+| Mappenstructuur | Het doel van dit project is het ontwikkelen van een slimme-meterkast die meetgegevens verzamelt, verwerkt en weergeeft. Hierbij wordt gebruikgemaakt van de ATtiny85, ESP32 en Java. |
 

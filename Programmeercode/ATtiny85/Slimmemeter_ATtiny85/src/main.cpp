@@ -5,8 +5,8 @@
 const int mosiPin = 0;
 const int misoPin = 1;
 const int sckPin = 2;
-const int csPin = 4;
-const int potPin = A3;
+const int csPin = 3;
+const int potPin = A2;
 
 float spanning = 0.0;
 uint8_t spanningsBytes[4];

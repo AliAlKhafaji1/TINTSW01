@@ -21,3 +21,7 @@ De test is uiteindelijk geslaagd, De ATtiny85 meet de spanning van de potmeter. 
 ## 7. Bewijs van de test
 
 ![Geslaagde SPI-spanningsmeting](SPI_spanningsmeting_geslaagd.png)
+
+## Hertest met PB4
+
+![Geslaagde PB4-test](SPI_PB4_test_geslaagd.png)

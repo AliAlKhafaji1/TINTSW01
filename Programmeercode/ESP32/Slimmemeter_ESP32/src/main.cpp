@@ -1,8 +1,10 @@
 #include <Arduino.h>
 #include <SPI.h>
+#include <string.h>
 
 const int csPin = 5;
 uint8_t ontvangenBytes[4];
+float spanning = 0.0;
 
 void setup() {
     Serial.begin(115200);
@@ -28,6 +30,7 @@ void loop() {
 
     digitalWrite(csPin, HIGH);
     SPI.endTransaction();
+    memcpy(&spanning, ontvangenBytes, sizeof(spanning));
 
     Serial.print("Ontvangen bytes: ");
 
@@ -37,6 +40,8 @@ void loop() {
     }
 
     Serial.println();
-
+Serial.print("Spanning: ");
+Serial.print(spanning, 3);
+Serial.println(" V");
     delay(1000);
 }

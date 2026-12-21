@@ -1,0 +1,17 @@
+{
+    "folders": [
+        {
+            "name": "TINTSW01",
+            "path": "."
+        },
+        {
+            "name": "Slimmemeter_ATtiny85",
+            "path": "Programmeercode/ATtiny85/Slimmemeter_ATtiny85"
+        },
+        {
+            "name": "Slimmemeter_ESP32",
+            "path": "Programmeercode/ESP32/Slimmemeter_ESP32"
+        }
+    ],
+    "settings": {}
+}

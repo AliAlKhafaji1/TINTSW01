@@ -1,0 +1,52 @@
+#include <Arduino.h>
+#include <avr/io.h>
+
+const int mosiPin = 0;
+const int misoPin = 1;
+const int sckPin = 2;
+const int csPin = 4;
+
+uint8_t testBytes[4] = {
+    0x00, 0x00, 0xC0, 0x3F
+};
+
+void setup() {
+    pinMode(mosiPin, INPUT);
+    pinMode(misoPin, INPUT);
+    pinMode(sckPin, INPUT);
+    pinMode(csPin, INPUT_PULLUP);
+
+    USICR = (1 << USIWM0) | (1 << USICS1);
+    USISR = (1 << USIOIF);
+}
+
+bool verstuurByte(uint8_t waarde) {
+    USIDR = waarde;
+    USISR = (1 << USIOIF);
+
+    while (!(USISR & (1 << USIOIF))) {
+        if (digitalRead(csPin) == HIGH) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+void loop() {
+    if (digitalRead(csPin) == LOW) {
+        pinMode(misoPin, OUTPUT);
+
+        for (int i = 0; i < 4; i++) {
+            if (!verstuurByte(testBytes[i])) {
+                break;
+            }
+        }
+
+        pinMode(misoPin, INPUT);
+
+        while (digitalRead(csPin) == LOW) {
+            delayMicroseconds(10);
+        }
+    }
+}

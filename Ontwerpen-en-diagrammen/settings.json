@@ -1,0 +1,9 @@
+{
+    "java.project.sourcePaths": [
+        "Programmeercode/Java/Slimmemeter_Java/src"
+    ],
+    "java.project.outputPath": "Programmeercode/Java/Slimmemeter_Java/bin",
+    "java.project.referencedLibraries": [
+        "Programmeercode/Java/Slimmemeter_Java/lib/**/*.jar"
+    ]
+}

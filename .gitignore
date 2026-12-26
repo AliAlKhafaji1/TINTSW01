@@ -1,1 +1,25 @@
-HTTP.code-workspace
+# PlatformIO buildbestanden
+.pio/
+
+# Java buildbestanden
+bin/
+out/
+*.class
+
+# Lokale SQLite-database
+slimmemeter.db
+slimmemeter.db-journal
+slimmemeter.db-wal
+slimmemeter.db-shm
+
+# Tijdelijke bestanden
+*.tmp
+*.log
+
+# Windows systeembestanden
+Thumbs.db
+Desktop.ini
+
+# Lokale configuratie en wachtwoorden
+.env
+.env.*

@@ -1,309 +1,1103 @@
-# Testrapport – Slimmemeter TINTSW01
 
-**Project:** Slimmemeterkast  
-**Vak:** TINTSW01  
-**Testdatum:** 26 december 2026  
-**Versie:** 1.0
+# Definitief testrapport – Slimmemeterkast
 
-## 1. Inleiding
+## 1. Algemene gegevens
 
-Het doel van dit testrapport is het controleren van de werking van de software en de verschillende onderdelen van de slimmemeterkast.
+- Cursus: TINTSW01
+- Project: Slimmemeterkast
+- Auteur: [Eigen naam]
+- Studentnummer: [Eigen studentnummer]
+- Status: In afronding
 
-Tijdens het testen is gecontroleerd of de meetgegevens correct worden verwerkt, gevalideerd, opgeslagen en weergegeven. Hiervoor zijn unit tests, integratietests en compilatietests uitgevoerd.
+## 2. Inleiding
 
-## 2. Testomgeving
+Dit testrapport beschrijft de uitgevoerde hardwaretests,
+softwaretests, unit tests en integratietests van het
+Slimmemeterkast-project.
 
-Voor het uitvoeren van de tests is gebruikgemaakt van de volgende onderdelen:
+Het doel van de tests is controleren of de verschillende
+onderdelen correct functioneren en meetgegevens kunnen
+verzamelen, verwerken, opslaan en visualiseren.
+
+## 3. Testomgeving
+
+### Hardware
+
+- ATtiny85
+- ESP32-WROOM-32U DevKitC V4
+- Arduino Uno
+- Potentiometer
+- IR-sensor
+- Breadboard
+- Jumperdraden
+- USB-kabels
+
+### Software
 
 - Visual Studio Code
 - PlatformIO
+- Arduino Framework
+- C++
 - Java
 - Java Swing
-- Windows PowerShell
 - SQLite
-- SQLite JDBC 3.55.0.0
-- ATtiny85
-- ESP32
-- HTTP-server op localhost, poort 8080
+- SQLite JDBC
+- Windows PowerShell
+- Git
 
-De Java-integratietests zijn uitgevoerd met gesimuleerde meetgegevens die via PowerShell naar de HTTP-server zijn verstuurd.
+## 4. Testmethode
 
-## 3. Unit tests
+De volgende testmethoden zijn toegepast:
 
-### 3.1 Weerstandsberekening
+- Compilatietests
+- Uploadtests
+- Functionele hardwaretests
+- Unit tests
+- Communicatietests
+- Integratietests
+- Databaseopslagtests
+- Visualisatietests
 
-**Testbestand:** `WeerstandCalculatorTest.java`
+Per test wordt gecontroleerd of het werkelijke resultaat
+overeenkomt met het verwachte resultaat.
 
-**Doel:** controleren of de gemeten spanning correct wordt omgerekend naar een weerstand tussen 0 en 10.000 ohm.
+## 5. ATtiny85-compilatietest
 
-De berekening is gebaseerd op een lineaire potentiometer van 10 kΩ en een voedingsspanning van 3,3 V.
+### Doel
 
-**Formule:**
+Controleren of de programmeercode van de ATtiny85
+zonder compilatiefouten kan worden gebouwd.
 
-R = (U / 3,3) × 10.000
+### Verwacht resultaat
 
-| Invoer | Verwacht resultaat | Werkelijk resultaat | Status |
+- Succesvolle compilatie.
+- Geheugengebruik binnen de beschikbare capaciteit.
+
+### Werkelijk resultaat
+
+- Compilatie geslaagd.
+- RAM-gebruik: 17 van 512 bytes.
+- Flashgeheugen: 1116 van 8192 bytes.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![ATtiny85-compilatietest](ATtiny85_Build_geslaagd.png)
+
+## 6. Analoge spanningsmeting
+
+### Doel
+
+Controleren of de ATtiny85 de analoge spanning van
+de potentiometer kan uitlezen.
+
+### Testprocedure
+
+1. Sluit de potentiometer aan.
+2. Lees de analoge waarde uit.
+3. Bereken de spanning.
+4. Verander de positie van de potentiometer.
+5. Controleer de ontvangen meetwaarden.
+
+### Verwacht resultaat
+
+De berekende spanning verandert tussen ongeveer
+0 en 3,3 V.
+
+### Werkelijk resultaat
+
+De ontvangen spanningswaarde verandert wanneer
+de potentiometer wordt verdraaid.
+
+### Status
+
+GESLAAGD
+
+## 7. Float-conversie
+
+### Doel
+
+Controleren of een 32-bit float kan worden omgezet
+naar vier bytes en opnieuw kan worden gereconstrueerd.
+
+### Verwacht resultaat
+
+De gereconstrueerde float komt overeen met de
+oorspronkelijke spanningswaarde.
+
+### Werkelijk resultaat
+
+De ESP32 reconstrueert de ontvangen vier bytes
+tot een spanningswaarde.
+
+### Status
+
+GESLAAGD
+
+## 8. SPI-communicatietest
+
+### Doel
+
+Controleren of de ATtiny85 spanningswaarden via SPI
+naar de ESP32 kan versturen.
+
+### Testinstellingen
+
+- SPI-master: ESP32
+- SPI-slave: ATtiny85
+- Klokfrequentie: 10.000 Hz
+- Bitvolgorde: MSB FIRST
+- SPI-modus: MODE 0
+- Gegevenslengte: 4 bytes
+
+### Verwacht resultaat
+
+De ESP32 ontvangt vier bytes en reconstrueert
+de spanningswaarde.
+
+### Werkelijk resultaat
+
+De ESP32 ontvangt verschillende spanningswaarden
+wanneer de potentiometer wordt verdraaid.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![SPI-spanningsmeting](SPI_spanningsmeting_geslaagd.png)
+
+![SPI PB4-test](SPI_PB4_test_geslaagd.png)
+
+## 9. ESP32 SPI-compilatietest
+
+### Testcommando
+
+    pio run -e SPI
+
+### Verwacht resultaat
+
+Succesvolle compilatie.
+
+### Werkelijk resultaat
+
+De SPI-omgeving is succesvol gecompileerd.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![ESP32 SPI-build](ESP32_SPI_Build_geslaagd.png)
+
+## 10. ESP32 IR-compilatietest
+
+### Testcommando
+
+    pio run -e IR
+
+### Verwacht resultaat
+
+Succesvolle compilatie van de IR-software.
+
+### Werkelijk resultaat
+
+De IR-omgeving is succesvol gecompileerd.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![ESP32 IR-build](ESP32_IR_Build_geslaagd.png)
+
+## 11. Hardwareprobleem oorspronkelijke ESP32
+
+### Probleemomschrijving
+
+Tijdens het programmeren van de oorspronkelijke ESP32
+ontstonden foutmeldingen met betrekking tot het
+flashgeheugen.
+
+Hierdoor kon de nieuwe firmware niet betrouwbaar
+worden geüpload.
+
+### Onderzoek
+
+- Upload opnieuw uitgevoerd.
+- Seriële verbinding gecontroleerd.
+- PlatformIO-configuratie gecontroleerd.
+- Flashgeheugenmeldingen onderzocht.
+
+### Resultaat
+
+De uploadproblemen bleven aanwezig.
+
+Een hardwareprobleem werd vermoed, maar de exacte
+oorzaak is niet definitief vastgesteld.
+
+### Oplossing
+
+De oorspronkelijke ESP32 is vervangen door een
+ESP32-WROOM-32U DevKitC V4.
+
+### Bewijsmateriaal
+
+![Flashgeheugendiagnose](ESP32_Flashgeheugen_Diagnose.png)
+
+## 12. Nieuwe ESP32-uploadtest
+
+### Doel
+
+Controleren of de vervangende ESP32 succesvol
+kan worden geprogrammeerd.
+
+### Testcommando
+
+    pio run -e IR -t upload
+
+### Verwacht resultaat
+
+- Firmware succesvol geschreven.
+- Verificatie van de geschreven gegevens.
+- Succesvolle herstart.
+
+### Werkelijk resultaat
+
+De upload is succesvol uitgevoerd.
+
+De geschreven gegevens zijn geverifieerd.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![Nieuwe ESP32-uploadtest](ESP32_Nieuwe_Uploadtest_geslaagd.png)
+
+## 13. Nieuwe ESP32-opstarttest
+
+### Testcommando
+
+    pio device monitor -p COM5 -b 115200
+
+### Verwacht resultaat
+
+De ESP32 start op en toont gegevens in de
+seriële monitor.
+
+### Werkelijk resultaat
+
+De ESP32 start correct op en toont IR-waarden.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![ESP32-opstarttest](ESP32_Nieuwe_Opstarttest_geslaagd.png)
+
+## 14. IR-sensortest
+
+### Doel
+
+Controleren of de ESP32 objectdetectie kan uitlezen.
+
+### Aansluitingen
+
+- VCC: 3,3 V
+- GND: GND
+- OUT: GPIO27
+
+### Testgevallen
+
+| Test | Verwacht | Werkelijk | Status |
 |---|---|---|---|
-| 0,000 V | 0 Ω | 0 Ω | PASS |
-| 0,825 V | 2500 Ω | 2500 Ω | PASS |
-| 1,650 V | 5000 Ω | 5000 Ω | PASS |
-| 2,475 V | 7500 Ω | 7500 Ω | PASS |
-| 3,300 V | 10.000 Ω | 10.000 Ω | PASS |
-| -1,000 V | Geweigerd | Geweigerd | PASS |
-| 4,000 V | Geweigerd | Geweigerd | PASS |
+| Object aanwezig | LOW / 0 | 0 | Geslaagd |
+| Object afwezig | HIGH / 1 | 1 | Geslaagd |
 
-**Resultaat:** 7 van de 7 tests geslaagd.
+### Conclusie
 
-![Unit test weerstandsberekening](UnitTest_WeerstandCalculator_geslaagd.png)
+De IR-sensor functioneert volgens het
+active-LOW-principe.
 
-### 3.2 Spanningsvalidatie
+### Status
 
-**Testbestand:** `SpanningsMetingTest.java`
+GESLAAGD
 
-**Doel:** controleren of uitsluitend geldige spanningswaarden tussen 0 en 3,3 V worden geaccepteerd.
+### Bewijsmateriaal
 
-| Invoer | Verwacht resultaat | Werkelijk resultaat | Status |
-|---|---|---|---|
-| 1,65 V | Geaccepteerd | Geaccepteerd | PASS |
-| 0,0 V | Geaccepteerd | Geaccepteerd | PASS |
-| 3,3 V | Geaccepteerd | Geaccepteerd | PASS |
-| -1,0 V | Geweigerd | Geweigerd | PASS |
-| 4,0 V | Geweigerd | Geweigerd | PASS |
-| NaN | Geweigerd | Geweigerd | PASS |
-| Infinity | Geweigerd | Geweigerd | PASS |
+![IR-sensortest](IR_test_geslaagd.png)
 
-**Resultaat:** 7 van de 7 tests geslaagd.
+## 15. SPI-hertest nieuwe ESP32
 
-![Unit test spanningsvalidatie](UnitTest_SpanningsMeting_geslaagd.png)
+### Doel
 
-### 3.3 Detectiemeting
+Controleren of de SPI-communicatie ook werkt
+met de vervangende ESP32.
 
-**Testbestand:** `DetectieMetingTest.java`
+### Testprocedure
 
-**Doel:** controleren of de detectiestatus correct wordt opgeslagen, gewijzigd en weergegeven.
+1. Sluit de ATtiny85 aan op de ESP32.
+2. Upload het SPI-programma.
+3. Open de seriële monitor.
+4. Verander de potentiometerstand.
+5. Controleer de ontvangen spanning.
 
-| Test | Verwacht resultaat | Werkelijk resultaat | Status |
-|---|---|---|---|
-| Detectie true | Gedetecteerd | Gedetecteerd | PASS |
-| Detectie false | Niet gedetecteerd | Niet gedetecteerd | PASS |
-| Setter | Detectiestatus gewijzigd | Correct gewijzigd | PASS |
+### Werkelijk resultaat
 
-**Resultaat:** 3 van de 3 tests geslaagd.
+De ontvangen spanningswaarden veranderen wanneer
+de potentiometer wordt verdraaid.
 
-![Unit test detectiemeting](UnitTest_DetectieMeting_geslaagd.png)
+### Status
 
-### 3.4 Samenvatting unit tests
+GESLAAGD
 
-| Onderdeel | Aantal tests | Geslaagd | Mislukt |
-|---|---|---|---|
-| Weerstandsberekening | 7 | 7 | 0 |
-| Spanningsvalidatie | 7 | 7 | 0 |
-| Detectiemeting | 3 | 3 | 0 |
-| **Totaal** | **17** | **17** | **0** |
+### Bewijsmateriaal
 
-Alle uitgevoerde unit tests zijn geslaagd.
+![SPI-hertest](ESP32_Nieuwe_SPI_Hertest_geslaagd.png)
 
-## 4. Integratietests
+## 16. Gecombineerde SPI- en IR-integratietest
 
-### 4.1 Java-opstarttest
+### Doel
 
-**Doel:** controleren of de Java-applicatie correct wordt gestart.
+Controleren of de ESP32 beide soorten meetgegevens
+binnen hetzelfde programma kan uitlezen.
 
-Bij het starten van Main.java wordt de SQLite-database geïnitialiseerd, de HTTP-server gestart en het dashboard geopend.
+### Gebruikt bestand
 
-| Controle | Resultaat |
-|---|---|
-| Java-applicatie starten | PASS |
-| SQLite initialiseren | PASS |
-| HTTP-server starten | PASS |
-| Dashboard openen | PASS |
-| Meetgeschiedenis laden | PASS |
+    mainCombined.cpp
 
-![Java-opstarttest](Java_opstarttest_geslaagd.png)
+### Testprocedure
 
-### 4.2 HTTP GET en POST
+1. Upload het Combined-programma.
+2. Open de seriële monitor.
+3. Draai aan de potentiometer.
+4. Houd een hand voor de IR-sensor.
+5. Verwijder de hand.
+6. Controleer beide meetwaarden.
 
-**Doel:** controleren of de HTTP-server geldige meetgegevens accepteert en ongeldige verzoeken weigert.
+### Verwacht resultaat
 
-De volgende endpoints zijn getest:
+- De spanning verandert met de potentiometerstand.
+- De detectiewaarde verandert tussen true en false.
 
-- POST /ontvangen
-- GET /metingen
-
-De meetgegevens worden verstuurd in het formaat spanning;detectie.
-
-| Test | Verwacht resultaat | Werkelijk resultaat | Status |
-|---|---|---|---|
-| POST 1.650;true | Geaccepteerd | Opgeslagen | PASS |
-| POST 2.475;false | Geaccepteerd | Opgeslagen | PASS |
-| GET /metingen | Meetgeschiedenis | Ontvangen | PASS |
-| POST 5.000;true | HTTP 400 | Ongeldige meetgegevens | PASS |
-| POST 1.650;abc | HTTP 400 | Ongeldige meetgegevens | PASS |
-| GET /ontvangen | HTTP 405 | HTTP 405 | PASS |
-
-**Resultaat:** alle zes tests zijn functioneel geslaagd. HTTP-statuscode 405 is afzonderlijk bevestigd. De numerieke statuscodes 400 en 200 zijn niet afzonderlijk vastgelegd.
-
-![HTTP POST-test](HTTP_POST_test_geslaagd.png)
-
-![HTTP-validatietest](HTTP_validatie_test_geslaagd.png)
-
-### 4.3 SQLite-opslag en ophalen
-
-**Doel:** controleren of meetgegevens permanent worden opgeslagen en na het opnieuw starten van de applicatie beschikbaar blijven.
-
-De applicatie is afgesloten en opnieuw gestart nadat verschillende meetgegevens waren opgeslagen.
-
-| Controle | Verwacht resultaat | Werkelijk resultaat | Status |
-|---|---|---|---|
-| Meetgegevens ophalen | 18 meetwaarden | 18 meetwaarden | PASS |
-| Laatste spanning | 2,475 V | 2,475 V | PASS |
-| Laatste weerstand | 7500 Ω | 7500 Ω | PASS |
-| Detectiestatus | Niet gedetecteerd | Niet gedetecteerd | PASS |
-| Grafiekpunten | 9 | 9 | PASS |
-
-**Resultaat:** de opgeslagen meetgegevens blijven beschikbaar na het opnieuw starten van de applicatie.
-
-![SQLite-integratietest](SQLite_integratietest_geslaagd.png)
-
-### 4.4 Dashboard en spanningsgrafiek
-
-**Doel:** controleren of het dashboard automatisch nieuwe meetgegevens verwerkt en weergeeft.
-
-Via PowerShell zijn vijf verschillende meetgegevens naar de Java-server verstuurd.
-
-| Spanning | Verwachte weerstand | Detectie | Status |
-|---|---|---|---|
-| 0,000 V | 0 Ω | False | PASS |
-| 0,825 V | 2500 Ω | True | PASS |
-| 1,650 V | 5000 Ω | False | PASS |
-| 2,475 V | 7500 Ω | True | PASS |
-| 3,300 V | 10.000 Ω | False | PASS |
-
-Na het uitvoeren van de test bevatte het dashboard:
-
-- 28 meetwaarden, bestaande uit 14 spanningsmetingen en 14 detectiemetingen.
-- 14 grafiekpunten.
-- Een actuele spanning van 3,300 V.
-- Een berekende weerstand van 10.000 Ω.
-- De detectiestatus Niet gedetecteerd.
-
-**Resultaat:** het dashboard en de spanningsgrafiek functioneren correct met de uitgevoerde gesimuleerde metingen.
-
-![Dashboard en grafiek](Dashboard_Grafiek_integratietest_geslaagd.png)
-
-## 5. Compilatietests
-
-### 5.1 ATtiny85
-
-**Bestand:** `main.cpp`
-
-**Commando:** `pio run`
-
-| Onderdeel | Resultaat |
-|---|---|
-| Compilatie | SUCCESS |
-| RAM-gebruik | 17 van 512 bytes |
-| RAM-percentage | 3,3% |
-| Flashgebruik | 1116 van 8192 bytes |
-| Flashpercentage | 13,6% |
-| Compilatietijd | 2,40 seconden |
-
-![ATtiny85 compilatietest](ATtiny85_Build_geslaagd.png)
-
-### 5.2 ESP32 SPI
-
-**Bestand:** `main.cpp`
-
-**Commando:** `pio run -e SPI`
-
-| Onderdeel | Resultaat |
-|---|---|
-| Compilatie | SUCCESS |
-| RAM-gebruik | 6,8% |
-| Flashgebruik | 20,8% |
-| Compilatietijd | 45,03 seconden |
-
-![ESP32 SPI compilatietest](ESP32_SPI_Build_geslaagd.png)
-
-### 5.3 ESP32 IR
-
-**Bestand:** `mainIR.cpp`
-
-**Commando:** `pio run -e IR`
-
-| Onderdeel | Resultaat |
-|---|---|
-| Compilatie | SUCCESS |
-| RAM-gebruik | 6,7% |
-| Flashgebruik | 20,4% |
-| Compilatietijd | 9,43 seconden |
-
-![ESP32 IR compilatietest](ESP32_IR_Build_geslaagd.png)
-
-Alle drie de microcontrollerprogramma's zijn succesvol gecompileerd.
-
-## 6. Geconstateerde problemen
-
-### 6.1 Poort 8080 bezet
-
-**Probleem:** de Java-server kon niet worden gestart doordat poort 8080 al in gebruik was.
-
-**Foutmelding:** Address already in use: bind.
-
-**Oplossing:** de bestaande Java-server is gestopt. Vervolgens is met het commando `netstat -ano | findstr :8080` gecontroleerd of de poort beschikbaar was.
-
-**Status:** opgelost.
-
-### 6.2 ESP32-uploadprobleem
-
-**Probleem:** tijdens het uploaden van de programmeercode kon geen betrouwbare communicatie met het flashgeheugen van de ESP32 worden vastgesteld.
-
-**Onderzoek:** de ESP32 is zonder externe componenten getest. De communicatie met de processor was mogelijk, maar het flashgeheugen werd niet correct herkend.
-
-**Status:** niet opgelost. Een hardwareprobleem wordt vermoed, maar is niet definitief vastgesteld.
-
-### 6.3 Fysieke IR-sensor
-
-Het IR-sensorprogramma is succesvol gecompileerd. Door het ESP32-uploadprobleem kon de werking van de fysieke sensor niet worden bevestigd.
-
-**Status:** fysieke test niet afgerond.
-
-### 6.4 HTTP-communicatie vanaf ESP32
-
-De Java-server is succesvol getest met gesimuleerde HTTP-verzoeken via PowerShell. De daadwerkelijke HTTP-communicatie tussen de ESP32 en de Java-server is nog niet bevestigd.
-
-**Status:** gedeeltelijk getest.
-
-### 6.5 Java-waarschuwingen
-
-Tijdens het starten van de Java-applicatie verschenen waarschuwingen over native access van de SQLite JDBC-bibliotheek. Deze waarschuwingen verhinderden de werking van de applicatie niet.
-
-**Status:** aandachtspunt voor toekomstige Java-versies.
-
-## 7. Samenvatting testresultaten
+### Werkelijk resultaat
 
 | Testonderdeel | Resultaat |
 |---|---|
-| Java-opstarttest | Geslaagd |
-| Unit tests | 17/17 geslaagd |
-| HTTP-integratietests | 6/6 functioneel geslaagd |
-| SQLite-integratietest | Geslaagd |
-| Dashboard en grafiek | Geslaagd |
-| ATtiny85 compilatie | Geslaagd |
-| ESP32 SPI compilatie | Geslaagd |
-| ESP32 IR compilatie | Geslaagd |
-| Fysieke IR-sensor | Niet bevestigd |
-| ESP32-upload | Niet opgelost |
-| Fysieke ESP32-HTTP-communicatie | Niet bevestigd |
+| Minimumspanning | 0,000 V |
+| Tussenspanning | 1,271 V |
+| Tussenspanning | 2,755 V |
+| Maximumspanning | 3,300 V |
+| Detectie aanwezig | true |
+| Detectie afwezig | false |
 
-## 8. Conclusie
+Beide soorten meetgegevens worden binnen hetzelfde
+programma uitgelezen.
 
-De uitgevoerde unit tests, Java-integratietests en compilatietests zijn succesvol afgerond.
+### Status
 
-De Java-applicatie kan meetgegevens ontvangen, valideren, verwerken, omrekenen naar weerstandswaarden, opslaan in een SQLite-database en weergeven in een dashboard met een dynamische spanningsgrafiek.
+GESLAAGD
 
-De opgeslagen gegevens blijven beschikbaar nadat de applicatie opnieuw wordt gestart.
+### Bewijsmateriaal
 
-De ATtiny85- en ESP32-programma's kunnen succesvol worden gecompileerd. Door het openstaande ESP32-uploadprobleem kan echter nog niet worden geconcludeerd dat de volledige fysieke slimmemeterkast correct functioneert.
+![SPI- en IR-integratietest](ESP32_SPI_IR_Integratietest_geslaagd.png)
 
-De Java-software is succesvol getest met gesimuleerde meetgegevens. Voor volledige systeemvalidatie zijn aanvullende fysieke hardwaretests noodzakelijk.
+## 17. Combined-compilatietest
+
+### Testcommando
+
+    pio run -e Combined
+
+### Werkelijk resultaat
+
+- Compilatie succesvol.
+- RAM-gebruik: ongeveer 6,8%.
+- Flashgeheugen: ongeveer 20,8%.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![Combined-build](ESP32_Combined_Build_geslaagd.png)
+
+## 18. HTTP-compilatietest
+
+### Doel
+
+Controleren of het ESP32-programma voor SPI,
+IR en HTTP succesvol kan worden gecompileerd.
+
+### Gebruikt bestand
+
+    mainHTTP.cpp
+
+### Testcommando
+
+    pio run -e HTTP
+
+### Werkelijk resultaat
+
+- Compilatie succesvol.
+- RAM-gebruik: ongeveer 8,7%.
+- Flashgeheugen: ongeveer 26,6%.
+
+### Beperking
+
+De WiFi-functionaliteit is uitgeschakeld omdat
+de externe antenne nog niet beschikbaar is.
+
+Deze test bewijst uitsluitend dat de software
+succesvol kan worden gecompileerd.
+
+### Status
+
+GESLAAGD – COMPILATIE
+
+### Bewijsmateriaal
+
+![HTTP-build](ESP32_HTTP_Build_geslaagd.png)
+
+## 19. Java-opstarttest
+
+### Doel
+
+Controleren of de Java-applicatie correct opstart.
+
+### Testprocedure
+
+1. Open het Java-project.
+2. Start Main.java.
+3. Controleer de console.
+4. Controleer het dashboard.
+5. Controleer de databaseverbinding.
+
+### Werkelijk resultaat
+
+- Java-applicatie gestart.
+- HTTP-server gestart.
+- SQLite-database geïnitialiseerd.
+- Opgeslagen meetgegevens opgehaald.
+- Dashboard geopend.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![Java-opstarttest](Java_opstarttest_geslaagd.png)
+
+## 20. Java-spanningsmetingen
+
+### Doel
+
+Controleren of de Java-applicatie verschillende
+spanningswaarden kan weergeven.
+
+### Testgevallen
+
+- Minimumspanning.
+- Tussenspanning.
+- Maximumspanning.
+
+### Werkelijk resultaat
+
+De Java-applicatie geeft verschillende ontvangen
+spanningswaarden weer.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![Minimumspanning](Java_spanning_minimum.png)
+
+![Tussenspanning](Java_spanning_midden.png)
+
+![Maximumspanning](Java_spanning_maximum.png)
+
+## 21. Unit test WeerstandCalculator
+
+### Doel
+
+Controleren of de weerstandsberekening correcte
+resultaten oplevert en ongeldige invoer afwijst.
+
+### Gebruikte formule
+
+    R = (U / 3,3) × 10.000
+
+### Testresultaten
+
+| Test | Invoer | Verwacht | Status |
+|---|---|---|---|
+| Minimum | 0,000 V | 0 ohm | Geslaagd |
+| 25 procent | 0,825 V | 2500 ohm | Geslaagd |
+| 50 procent | 1,650 V | 5000 ohm | Geslaagd |
+| 75 procent | 2,475 V | 7500 ohm | Geslaagd |
+| Maximum | 3,300 V | 10000 ohm | Geslaagd |
+| Ongeldig laag | -1 V | Afwijzing | Geslaagd |
+| Ongeldig hoog | 4 V | Afwijzing | Geslaagd |
+
+### Resultaat
+
+7 van 7 tests geslaagd.
+
+### Bewijsmateriaal
+
+![WeerstandCalculatorTest](UnitTest_WeerstandCalculator_geslaagd.png)
+
+![Weerstandsberekening](Weerstandsberekening_test_geslaagd.png)
+
+## 22. Unit test SpanningsMeting
+
+### Doel
+
+Controleren of geldige spanningswaarden worden
+geaccepteerd en ongeldige waarden worden afgewezen.
+
+### Testresultaten
+
+| Test | Invoer | Verwacht | Status |
+|---|---|---|---|
+| Normale spanning | 1,65 V | Accepteren | Geslaagd |
+| Minimum | 0 V | Accepteren | Geslaagd |
+| Maximum | 3,3 V | Accepteren | Geslaagd |
+| Negatieve spanning | -1 V | Afwijzen | Geslaagd |
+| Te hoge spanning | 4 V | Afwijzen | Geslaagd |
+| NaN | NaN | Afwijzen | Geslaagd |
+| Oneindige waarde | Infinity | Afwijzen | Geslaagd |
+
+### Resultaat
+
+7 van 7 tests geslaagd.
+
+### Bewijsmateriaal
+
+![SpanningsMetingTest](UnitTest_SpanningsMeting_geslaagd.png)
+
+## 23. Unit test DetectieMeting
+
+### Doel
+
+Controleren of digitale detectiewaarden correct
+worden opgeslagen en aangepast.
+
+### Testresultaten
+
+| Test | Verwacht | Status |
+|---|---|---|
+| Detectie true | Gedetecteerd | Geslaagd |
+| Detectie false | Niet gedetecteerd | Geslaagd |
+| Setter wijzigen | Waarde verandert correct | Geslaagd |
+
+### Resultaat
+
+3 van 3 tests geslaagd.
+
+### Bewijsmateriaal
+
+![DetectieMetingTest](UnitTest_DetectieMeting_geslaagd.png)
+
+## 24. Definitieve unit-testcontrole
+
+| Testklasse | Geslaagd | Totaal |
+|---|---|---|
+| WeerstandCalculatorTest | 7 | 7 |
+| SpanningsMetingTest | 7 | 7 |
+| DetectieMetingTest | 3 | 3 |
+| Totaal | 17 | 17 |
+
+Alle uitgevoerde Java-unit tests zijn geslaagd.
+
+### Bewijsmateriaal
+
+![Definitieve unit tests](Java_Definitieve_UnitTests_geslaagd.png)
+
+## 25. HTTP POST-test
+
+### Doel
+
+Controleren of de Java-server meetgegevens via
+HTTP POST kan ontvangen.
+
+### Testcommando
+
+    Invoke-RestMethod -Uri "http://localhost:8080/ontvangen" -Method POST -ContentType "text/plain" -Body "1.650;true"
+
+Dit commando is gebruikt voordat de server werd
+aangepast naar het lokale IPv4-adres.
+
+### Verwacht resultaat
+
+De server accepteert de meetgegevens en slaat
+deze op.
+
+### Werkelijk resultaat
+
+De server geeft de melding:
+
+    Meting ontvangen en opgeslagen
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![HTTP POST-test](HTTP_POST_test_geslaagd.png)
+
+## 26. HTTP GET-test
+
+### Doel
+
+Controleren of opgeslagen meetgegevens via HTTP
+kunnen worden opgevraagd.
+
+### Oorspronkelijk testcommando
+
+    Invoke-RestMethod -Uri "http://localhost:8080/metingen" -Method GET
+
+### Verwacht resultaat
+
+De server retourneert de beschikbare meetgegevens.
+
+### Werkelijk resultaat
+
+De meetgegevens worden teruggegeven.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![HTTP GET en POST](HTTP_GET_POST_test_geslaagd.png)
+
+## 27. HTTP-validatietest
+
+### Doel
+
+Controleren of ongeldige HTTP-verzoeken worden
+afgewezen.
+
+### Testgevallen
+
+| Test | Verwacht | Status |
+|---|---|---|
+| Geldige spanning en detectie | Accepteren | Geslaagd |
+| Ongeldige detectiewaarde abc | Afwijzen | Geslaagd |
+| GET op POST-endpoint | HTTP 405 | Geslaagd |
+
+### Conclusie
+
+De geteste ongeldige verzoeken worden afgewezen.
+
+### Status
+
+GESLAAGD
+
+## 28. SQLite-opslagtest
+
+### Doel
+
+Controleren of ontvangen meetgegevens worden
+opgeslagen in de SQLite-database.
+
+### Testprocedure
+
+1. Start de Java-applicatie.
+2. Verstuur een geldige meting.
+3. Controleer de console.
+4. Controleer de meetgeschiedenis.
+
+### Verwacht resultaat
+
+De spanning, weerstand, detectiewaarde en het
+tijdstip worden opgeslagen.
+
+### Werkelijk resultaat
+
+De applicatie bevestigt dat de meting is opgeslagen.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![SQLite-opslagtest](SQLite_opslag_test_geslaagd.png)
+
+## 29. SQLite-ophaaltest
+
+### Doel
+
+Controleren of opgeslagen meetgegevens behouden
+blijven nadat de Java-applicatie wordt afgesloten.
+
+### Testprocedure
+
+1. Verstuur meerdere meetgegevens.
+2. Sluit de Java-applicatie.
+3. Start de Java-applicatie opnieuw.
+4. Controleer de meetgeschiedenis.
+
+### Werkelijk resultaat
+
+Eerder opgeslagen meetgegevens worden opnieuw
+opgehaald en weergegeven.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![SQLite-ophaaltest](SQLite_ophalen_test_geslaagd.png)
+
+## 30. Dashboard- en grafiekintegratietest
+
+### Doel
+
+Controleren of verschillende spanningswaarden
+correct worden verwerkt en gevisualiseerd.
+
+### Testgegevens
+
+| Spanning | Detectie | Verwachte weerstand |
+|---|---|---|
+| 0,000 V | false | 0 ohm |
+| 0,825 V | true | 2500 ohm |
+| 1,650 V | false | 5000 ohm |
+| 2,475 V | true | 7500 ohm |
+| 3,300 V | false | 10000 ohm |
+
+### Werkelijk resultaat
+
+De vijf HTTP-metingen zijn ontvangen.
+
+De spanningswaarden, weerstandswaarden,
+detectiewaarden en grafiek zijn bijgewerkt.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![Dashboardintegratietest](Dashboard_Grafiek_integratietest_geslaagd.png)
+
+## 31. Definitieve Java-applicatietest
+
+### Doel
+
+Controleren of de Java-onderdelen gezamenlijk
+functioneren.
+
+### Werkelijk resultaat
+
+- HTTP-server actief.
+- SQLite-database actief.
+- Dashboard actief.
+- Grafiek zichtbaar.
+- 14 grafiekpunten.
+- 28 meetobjecten.
+- Actuele spanning: 3,300 V.
+- Berekende weerstand: 10000 ohm.
+
+### Status
+
+GESLAAGD
+
+### Bewijsmateriaal
+
+![Definitieve Java-applicatietest](Java_Definitieve_Applicatietest_geslaagd.png)
+
+## 32. Java HTTP-test via lokaal IP-adres
+
+### Doel
+
+Controleren of de Java-server HTTP-verzoeken
+accepteert via het lokale IPv4-adres van de computer.
+
+### Serveradres tijdens de test
+
+    http://192.168.2.7:8080
+
+### Testcommando
+
+    Invoke-RestMethod -Uri "http://192.168.2.7:8080/ontvangen" -Method POST -ContentType "text/plain" -Body "1.650;true"
+
+### Verwacht resultaat
+
+- Spanning: 1,650 V.
+- Weerstand: 5000 ohm.
+- Detectie: Gedetecteerd.
+- Nieuwe meting opgeslagen.
+- Dashboard bijgewerkt.
+
+### Werkelijk resultaat
+
+| Onderdeel | Resultaat |
+|---|---|
+| HTTP POST | Geslaagd |
+| Spanning | 1,650 V |
+| Weerstand | 5000 ohm |
+| Detectie | Gedetecteerd |
+| Grafiekpunten | 15 |
+| Meetobjecten | 30 |
+
+### Status
+
+GESLAAGD
+
+### Beperking
+
+Het HTTP-verzoek is uitgevoerd met PowerShell
+op dezelfde computer als de Java-server.
+
+Hiermee is nog niet aangetoond dat de ESP32
+via WiFi verbinding kan maken met de server.
+
+### Bewijsmateriaal
+
+![Java HTTP-test lokaal IP](Java_HTTP_Lokaal_IP_Test_geslaagd.png)
+
+## 33. Git-versiebeheertest
+
+### Doel
+
+Controleren of programmeercode en documentatie
+met Git kunnen worden beheerd.
+
+### Testprocedure
+
+1. Controleer de repository.
+2. Voeg gewijzigde bestanden toe.
+3. Maak een commit.
+4. Push de wijzigingen.
+5. Controleer de status.
+
+### Werkelijk resultaat
+
+Eerdere commits en pushes zijn succesvol uitgevoerd.
+
+De laatste hardwarewijzigingen en documentatie
+moeten nog definitief worden gecommit.
+
+### Status
+
+GESLAAGD – EERDERE VERSIE
+
+### Bewijsmateriaal
+
+![Git-versiebeheer](Git_Versiebeheer_geslaagd.png)
+
+## 34. Draadloze ESP32 HTTP-integratietest
+
+### Doel
+
+Controleren of de ESP32 daadwerkelijk
+meetgegevens via WiFi naar Java verstuurt.
+
+### Geplande testprocedure
+
+1. Sluit een geschikte externe WiFi-antenne aan.
+2. Configureer de lokale WiFi-instellingen.
+3. Controleer het actuele IP-adres van de computer.
+4. Start de Java-server.
+5. Upload het HTTP-programma.
+6. Controleer de WiFi-verbinding.
+7. Controleer de HTTP-statuscode.
+8. Controleer het dashboard.
+9. Controleer de databaseopslag.
+
+### Verwacht resultaat
+
+- ESP32 verbonden met WiFi.
+- HTTP-statuscode 200.
+- Meetgegevens ontvangen.
+- Database bijgewerkt.
+- Dashboard bijgewerkt.
+
+### Werkelijk resultaat
+
+Nog niet beschikbaar.
+
+### Status
+
+NIET UITGEVOERD
+
+### Reden
+
+De ESP32-WROOM-32U heeft een geschikte externe
+WiFi-antenne nodig.
+
+Deze antenne is momenteel niet beschikbaar.
+
+## 35. Volledige systeemtest
+
+### Doel
+
+Controleren of alle hardware- en softwareonderdelen
+als één compleet systeem functioneren.
+
+### Geplande gegevensstroom
+
+Potentiometer
+    |
+    v
+ATtiny85
+    |
+    v
+SPI
+    |
+    v
+ESP32 + IR-sensor
+    |
+    v
+WiFi / HTTP
+    |
+    v
+Java-server
+    |
+    +-- Weerstandsberekening
+    +-- SQLite-database
+    +-- Dashboard en grafiek
+
+### Acceptatiecriteria
+
+- Spanning verandert bij het draaien aan de potentiometer.
+- IR-detectie verandert bij objectdetectie.
+- ESP32 verstuurt beide meetwaarden.
+- Java ontvangt beide meetwaarden.
+- Weerstand wordt correct berekend.
+- Meetgegevens worden opgeslagen.
+- Dashboard wordt automatisch bijgewerkt.
+- Meetgegevens blijven behouden na een herstart.
+
+### Werkelijk resultaat
+
+De afzonderlijke onderdelen en verschillende
+integraties zijn succesvol getest.
+
+De volledige draadloze gegevensketen is nog
+niet getest.
+
+### Status
+
+NIET UITGEVOERD
+
+## 36. Peer-code-review
+
+De peer-code-review moet nog worden uitgevoerd.
+
+De resultaten worden na uitvoering opgeslagen
+in de map Code-review.
+
+### Status
+
+OPENSTAAND
+
+## 37. Overzicht testresultaten
+
+| Onderdeel | Status |
+|---|---|
+| ATtiny85-compilatie | Geslaagd |
+| Analoge spanningsmeting | Geslaagd |
+| Float-conversie | Geslaagd |
+| SPI-communicatie | Geslaagd |
+| ESP32 SPI-compilatie | Geslaagd |
+| ESP32 IR-compilatie | Geslaagd |
+| Nieuwe ESP32-upload | Geslaagd |
+| Nieuwe ESP32-opstart | Geslaagd |
+| IR-sensor | Geslaagd |
+| SPI-hertest | Geslaagd |
+| SPI- en IR-integratie | Geslaagd |
+| Combined-compilatie | Geslaagd |
+| HTTP-compilatie | Geslaagd |
+| Java-opstart | Geslaagd |
+| Java-spanningsmetingen | Geslaagd |
+| WeerstandCalculatorTest | 7/7 |
+| SpanningsMetingTest | 7/7 |
+| DetectieMetingTest | 3/3 |
+| HTTP POST | Geslaagd |
+| HTTP GET | Geslaagd |
+| HTTP-validatie | Geslaagd |
+| SQLite-opslag | Geslaagd |
+| SQLite-ophalen | Geslaagd |
+| Dashboard | Geslaagd |
+| Grafiek | Geslaagd |
+| Java HTTP via lokaal IP | Geslaagd |
+| Git-versiebeheer eerdere versie | Geslaagd |
+| Draadloze ESP32 HTTP-test | Niet uitgevoerd |
+| Volledige systeemtest | Niet uitgevoerd |
+| Peer-code-review | Openstaand |
+
+## 38. Bekende beperkingen
+
+- De externe WiFi-antenne ontbreekt.
+- De draadloze ESP32 HTTP-communicatie is nog niet getest.
+- De volledige systeemtest is nog niet uitgevoerd.
+- De peer-code-review moet nog worden uitgevoerd.
+- Het lokale IP-adres kan veranderen.
+- De berekende weerstand gaat uit van een lineaire
+  potentiometer met een totale weerstand van 10 kΩ.
+- De gemeten spanning is niet onafhankelijk met een
+  multimeter gevalideerd.
+- De HTTP-server is bedoeld voor een vertrouwd lokaal
+  netwerk en bevat geen uitgebreide authenticatie.
+
+## 39. Openstaande werkzaamheden
+
+- [ ] Externe WiFi-antenne verkrijgen.
+- [ ] Draadloze HTTP-integratietest uitvoeren.
+- [ ] Volledige systeemtest uitvoeren.
+- [ ] Peer-code-review uitvoeren.
+- [ ] Nieuwe testbewijzen toevoegen.
+- [ ] Diagrammen definitief controleren.
+- [ ] Documentatie actualiseren.
+- [ ] Laatste Git-commit en push uitvoeren.
+- [ ] Definitief ZIP-bestand maken.
+- [ ] Project inleveren via Brightspace.
+
+## 40. Eindconclusie
+
+De analoge spanningsmeting, SPI-communicatie,
+IR-detectie en gecombineerde ESP32-uitlezing
+zijn succesvol getest.
+
+De Java-applicatie kan meetgegevens ontvangen,
+verwerken, opslaan en visualiseren.
+
+Alle 17 uitgevoerde Java-unit tests zijn geslaagd.
+
+De SQLite-database bewaart de meetgegevens en
+kan deze na het opnieuw starten van de
+applicatie ophalen.
+
+De ESP32 HTTP-software is succesvol gecompileerd.
+
+De Java HTTP-server is succesvol getest via
+het lokale IPv4-adres van de computer.
+
+De volledige draadloze werking kan nog niet
+worden bevestigd vanwege de ontbrekende
+externe WiFi-antenne.
+
+Na uitvoering van de draadloze integratietest,
+volledige systeemtest en peer-code-review
+kan de definitieve projectstatus worden vastgesteld.

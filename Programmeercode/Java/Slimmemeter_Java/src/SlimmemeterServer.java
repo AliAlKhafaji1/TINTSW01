@@ -32,19 +32,19 @@ public class SlimmemeterServer {
             database.haalMetingenOp()
         );
 
-        // Maak de HTTP-server aan op het lokale IP-adres.
-        // De server is momenteel alleen bereikbaar vanaf de eigen computer.
+        // Maak de HTTP-server bereikbaar via het lokale netwerk.
         server = HttpServer.create(
-            new InetSocketAddress("127.0.0.1", poort), 0
+            new InetSocketAddress("192.168.2.7", poort),
+            0
         );
 
-        // Registreer het endpoint voor het ophalen van meetgegevens.
+        // Endpoint voor het ophalen van meetgegevens.
         server.createContext(
             "/metingen",
             new GetHandler(metingen)
         );
 
-        // Registreer het endpoint voor het ontvangen van nieuwe metingen.
+        // Endpoint voor het ontvangen van nieuwe metingen.
         server.createContext(
             "/ontvangen",
             new PostHandler(metingen, database)
@@ -56,14 +56,15 @@ public class SlimmemeterServer {
 
         server.start();
 
-        // Toon een bevestiging in de console.
         System.out.println(
             "Slimmemeter-server gestart!"
         );
 
-        // Toon het lokale serveradres en poortnummer.
+        // Toon het actuele serveradres en poortnummer.
         System.out.println(
-            "http://localhost:"
+            "http://"
+            + server.getAddress().getHostString()
+            + ":"
             + server.getAddress().getPort()
         );
     }
@@ -73,8 +74,7 @@ public class SlimmemeterServer {
         server.stop(0);
     }
 
-    // Geeft een kopie van de meetlijst terug aan de aanroeper.
-    // Synchronisatie voorkomt wijzigingen tijdens het kopiëren.
+    // Geeft een veilige kopie van de meetlijst terug.
     public List<Meting> getMetingen() {
 
         synchronized (metingen) {

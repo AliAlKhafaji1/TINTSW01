@@ -1,19 +1,21 @@
+
 #include <Arduino.h>
 #include <SPI.h>
 #include <WiFi.h>
 #include <HTTPClient.h>
 #include <string.h>
+#include "secrets.h"
 
 // WiFi-instellingen
-const char* ssid = "JOUW_WIFI_NAAM";
-const char* password = "JOUW_WIFI_WACHTWOORD";
+//const char* ssid = "wifi naam";
+//const char* password = "wifi wachtwoord";
 
 // Java HTTP-server
 const char* serverUrl =
     "http://192.168.2.7:8080/ontvangen";
 
 // WiFi uitgeschakeld zolang de antenne ontbreekt
-const bool wifiIngeschakeld = false;
+const bool wifiIngeschakeld = true;
 
 // Aansluitingen
 const int csPin = 5;
@@ -144,3 +146,5 @@ void loop() {
 
     delay(1000);
 }
+
+//netsh wlan show interfaces

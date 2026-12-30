@@ -436,8 +436,7 @@ GESLAAGD
 
 ### Doel
 
-Controleren of het ESP32-programma voor SPI,
-IR en HTTP succesvol kan worden gecompileerd.
+Controleren of het ESP32-programma voor SPI, IR en HTTP succesvol kan worden gecompileerd met ingeschakelde WiFi-functionaliteit.
 
 ### Gebruikt bestand
 
@@ -450,24 +449,20 @@ IR en HTTP succesvol kan worden gecompileerd.
 ### Werkelijk resultaat
 
 - Compilatie succesvol.
-- RAM-gebruik: ongeveer 8,7%.
-- Flashgeheugen: ongeveer 26,6%.
-
-### Beperking
-
-De WiFi-functionaliteit is uitgeschakeld omdat
-de externe antenne nog niet beschikbaar is.
-
-Deze test bewijst uitsluitend dat de software
-succesvol kan worden gecompileerd.
+- WiFi-functionaliteit ingeschakeld.
+- RAM-gebruik: 14,9%.
+- Flashgeheugen: 77,5%.
+- WiFi-instellingen ondergebracht in secrets.h.
 
 ### Status
 
-GESLAAGD – COMPILATIE
+GESLAAGD
 
 ### Bewijsmateriaal
 
 ![HTTP-build](ESP32_HTTP_Build_geslaagd.png)
+
+![Secrets-compilatietest](ESP32_Secrets_Compilatietest.png)
 
 ## 19. Java-opstarttest
 
@@ -741,24 +736,29 @@ GESLAAGD
 
 ![SQLite-opslagtest](SQLite_opslag_test_geslaagd.png)
 
-## 29. SQLite-ophaaltest
+## 29. SQLite-ophaaltest en herstarttest
 
 ### Doel
 
-Controleren of opgeslagen meetgegevens behouden
-blijven nadat de Java-applicatie wordt afgesloten.
+Controleren of opgeslagen meetgegevens behouden blijven nadat de Java-applicatie wordt afgesloten en opnieuw wordt gestart.
 
 ### Testprocedure
 
-1. Verstuur meerdere meetgegevens.
-2. Sluit de Java-applicatie.
-3. Start de Java-applicatie opnieuw.
-4. Controleer de meetgeschiedenis.
+1. Start de Java-applicatie.
+2. Ontvang meerdere meetgegevens.
+3. Sluit de Java-applicatie af.
+4. Start de Java-applicatie opnieuw.
+5. Controleer de meetgeschiedenis en grafiek.
+
+### Verwacht resultaat
+
+- Eerder opgeslagen meetgegevens blijven behouden.
+- Meetgegevens worden opnieuw opgehaald.
+- Het dashboard toont de opgeslagen gegevens.
 
 ### Werkelijk resultaat
 
-Eerder opgeslagen meetgegevens worden opnieuw
-opgehaald en weergegeven.
+De eerder opgeslagen meetgegevens worden succesvol opgehaald uit de SQLite-database en opnieuw weergegeven in het dashboard.
 
 ### Status
 
@@ -767,6 +767,8 @@ GESLAAGD
 ### Bewijsmateriaal
 
 ![SQLite-ophaaltest](SQLite_ophalen_test_geslaagd.png)
+
+![SQLite-herstarttest](SQLite_Database_Herstarttest.png)
 
 ## 30. Dashboard- en grafiekintegratietest
 
@@ -880,126 +882,147 @@ via WiFi verbinding kan maken met de server.
 
 ### Doel
 
-Controleren of programmeercode en documentatie
-met Git kunnen worden beheerd.
+Controleren of de programmeercode, documentatie en testresultaten correct worden beheerd met Git en GitHub.
 
 ### Testprocedure
 
-1. Controleer de repository.
-2. Voeg gewijzigde bestanden toe.
-3. Maak een commit.
-4. Push de wijzigingen.
-5. Controleer de status.
+1. Controleer de gewijzigde bestanden.
+2. Controleer of secrets.h wordt genegeerd.
+3. Voeg de gewijzigde bestanden toe.
+4. Maak de Git-commits.
+5. Push de wijzigingen naar GitHub.
+6. Controleer de repositorystatus.
 
 ### Werkelijk resultaat
 
-Eerdere commits en pushes zijn succesvol uitgevoerd.
-
-De laatste hardwarewijzigingen en documentatie
-moeten nog definitief worden gecommit.
+- WiFi-instellingen gescheiden van de programmeercode.
+- secrets.h uitgesloten via .gitignore.
+- secrets.example.h toegevoegd.
+- Nieuwe testbewijzen toegevoegd.
+- Git-commits succesvol uitgevoerd.
+- Wijzigingen succesvol naar GitHub gepusht.
+- Lokale repository gesynchroniseerd met origin/main.
+- Geen openstaande wijzigingen op het moment van de test.
 
 ### Status
 
-GESLAAGD – EERDERE VERSIE
+GESLAAGD
 
 ### Bewijsmateriaal
 
 ![Git-versiebeheer](Git_Versiebeheer_geslaagd.png)
 
+![GitHub-push](GitHub_Definitieve_Push_Geslaagd.png)
+
 ## 34. Draadloze ESP32 HTTP-integratietest
 
 ### Doel
 
-Controleren of de ESP32 daadwerkelijk
-meetgegevens via WiFi naar Java verstuurt.
+Controleren of de ESP32 daadwerkelijk meetgegevens via WiFi en HTTP naar de Java-applicatie verstuurt.
 
-### Geplande testprocedure
+### Gebruikt bestand
 
-1. Sluit een geschikte externe WiFi-antenne aan.
-2. Configureer de lokale WiFi-instellingen.
-3. Controleer het actuele IP-adres van de computer.
-4. Start de Java-server.
-5. Upload het HTTP-programma.
-6. Controleer de WiFi-verbinding.
-7. Controleer de HTTP-statuscode.
-8. Controleer het dashboard.
-9. Controleer de databaseopslag.
+    mainHTTP.cpp
+
+### Testprocedure
+
+1. Configureer de WiFi-instellingen via secrets.h.
+2. Controleer het lokale IPv4-adres van de computer.
+3. Start de Java-applicatie en HTTP-server.
+4. Compileer het HTTP-programma.
+5. Upload het programma naar de ESP32.
+6. Open de seriële monitor.
+7. Verander de positie van de potentiometer.
+8. Test de IR-sensor.
+9. Controleer de HTTP-statuscode.
+10. Controleer het dashboard en de databaseopslag.
 
 ### Verwacht resultaat
 
 - ESP32 verbonden met WiFi.
 - HTTP-statuscode 200.
-- Meetgegevens ontvangen.
-- Database bijgewerkt.
-- Dashboard bijgewerkt.
+- Spanningswaarden correct ontvangen.
+- IR-detectiewaarden correct ontvangen.
+- SQLite-database bijgewerkt.
+- Dashboard en grafiek automatisch bijgewerkt.
 
 ### Werkelijk resultaat
 
-Nog niet beschikbaar.
+| Testonderdeel | Resultaat |
+|---|---|
+| WiFi-verbinding | Geslaagd |
+| HTTP-communicatie | HTTP 200 |
+| Spanningsmeting | Geslaagd |
+| IR-detectie | Geslaagd |
+| Java-ontvangst | Geslaagd |
+| SQLite-opslag | Geslaagd |
+| Dashboard | Geslaagd |
+| Grafiek | Geslaagd |
+
+### Conclusie
+
+De ESP32 verstuurt succesvol meetgegevens via WiFi en HTTP naar de Java-applicatie. De ontvangen gegevens worden verwerkt, opgeslagen en gevisualiseerd.
 
 ### Status
 
-NIET UITGEVOERD
+GESLAAGD
 
-### Reden
+### Bewijsmateriaal
 
-De ESP32-WROOM-32U heeft een geschikte externe
-WiFi-antenne nodig.
+![Draadloze HTTP-integratietest](ESP32_WiFi_HTTP_Java_Integratietest_geslaagd.png)
 
-Deze antenne is momenteel niet beschikbaar.
+![ESP32-uploadtest](ESP32_Secrets_Upload_Succes.png)
+
+![Integratietest met beveiligde WiFi-configuratie](ESP32_Secrets_Integratietest_Succes.png)
 
 ## 35. Volledige systeemtest
 
 ### Doel
 
-Controleren of alle hardware- en softwareonderdelen
-als één compleet systeem functioneren.
+Controleren of alle hardware- en softwareonderdelen gezamenlijk als één geïntegreerd systeem functioneren.
 
-### Geplande gegevensstroom
+### Gegevensstroom
 
-Potentiometer
-    |
-    v
-ATtiny85
-    |
-    v
-SPI
-    |
-    v
-ESP32 + IR-sensor
-    |
-    v
-WiFi / HTTP
-    |
-    v
-Java-server
-    |
-    +-- Weerstandsberekening
-    +-- SQLite-database
-    +-- Dashboard en grafiek
+    Potentiometer
+        |
+        v
+    ATtiny85
+        |
+        v
+    SPI
+        |
+        v
+    ESP32 + IR-sensor
+        |
+        v
+    WiFi / HTTP
+        |
+        v
+    Java-server
+        |
+        +-- Weerstandsberekening
+        +-- SQLite-database
+        +-- Dashboard en grafiek
 
-### Acceptatiecriteria
+### Acceptatiecriteria en testresultaten
 
-- Spanning verandert bij het draaien aan de potentiometer.
-- IR-detectie verandert bij objectdetectie.
-- ESP32 verstuurt beide meetwaarden.
-- Java ontvangt beide meetwaarden.
-- Weerstand wordt correct berekend.
-- Meetgegevens worden opgeslagen.
-- Dashboard wordt automatisch bijgewerkt.
-- Meetgegevens blijven behouden na een herstart.
+| Acceptatiecriterium | Status |
+|---|---|
+| Analoge spanningsmeting | Geslaagd |
+| SPI-communicatie | Geslaagd |
+| IR-objectdetectie | Geslaagd |
+| WiFi-verbinding | Geslaagd |
+| HTTP-communicatie | Geslaagd |
+| Java-ontvangst | Geslaagd |
+| Weerstandsberekening | Geslaagd |
+| SQLite-databaseopslag | Geslaagd |
+| Automatische dashboardupdate | Geslaagd |
+| Grafiekvisualisatie | Geslaagd |
+| Gegevensbehoud na herstart | Geslaagd |
 
 ### Werkelijk resultaat
 
-De afzonderlijke onderdelen en verschillende
-integraties zijn succesvol getest.
-
-De volledige draadloze gegevensketen is nog
-niet getest.
-
-### Status
-
-NIET UITGEVOERD
+De hardware- en softwareonderdelen functioneren gezamenlijk. De meetgegevens worden verzameld, draadloos
 
 ## 36. Peer-code-review
 
@@ -1042,34 +1065,67 @@ OPENSTAAND
 | Dashboard | Geslaagd |
 | Grafiek | Geslaagd |
 | Java HTTP via lokaal IP | Geslaagd |
-| Git-versiebeheer eerdere versie | Geslaagd |
-| Draadloze ESP32 HTTP-test | Niet uitgevoerd |
-| Volledige systeemtest | Niet uitgevoerd |
+| Git-versiebeheer | Geslaagd |
+| Draadloze ESP32 HTTP-test | Geslaagd |
+| Volledige systeemtest | Geslaagd voor geteste functies |
 | Peer-code-review | Openstaand |
+| WiFi-configuratiebeveiliging | Geslaagd |
+| Compilatietest met secrets.h | Geslaagd |
+| Uploadtest met secrets.h | Geslaagd |
+| Integratietest met secrets.h | Geslaagd |
+| SQLite-herstarttest | Geslaagd |
+| GitHub-push | Geslaagd |
+
+### Samenvatting
+
+- Alle 17 uitgevoerde Java-unit tests zijn geslaagd.
+- De draadloze communicatie functioneert.
+- De databaseopslag en het gegevensbehoud zijn getest.
+- De WiFi-instellingen zijn gescheiden van de gedeelde programmeercode.
+- De peer-code-review moet nog worden uitgevoerd.
 
 ## 38. Bekende beperkingen
 
-- De externe WiFi-antenne ontbreekt.
-- De draadloze ESP32 HTTP-communicatie is nog niet getest.
-- De volledige systeemtest is nog niet uitgevoerd.
 - De peer-code-review moet nog worden uitgevoerd.
-- Het lokale IP-adres kan veranderen.
-- De berekende weerstand gaat uit van een lineaire
-  potentiometer met een totale weerstand van 10 kΩ.
-- De gemeten spanning is niet onafhankelijk met een
-  multimeter gevalideerd.
-- De HTTP-server is bedoeld voor een vertrouwd lokaal
-  netwerk en bevat geen uitgebreide authenticatie.
+- Het lokale IPv4-adres van de Java-server kan veranderen.
+- De ESP32 en Java-server moeten via het lokale netwerk bereikbaar zijn.
+- De berekende weerstand gaat uit van een lineaire potentiometer met een totale weerstand van 10 kΩ.
+- De gemeten spanning is niet onafhankelijk met een multimeter gevalideerd.
+- De HTTP-server is bedoeld voor een vertrouwd lokaal netwerk en bevat geen uitgebreide authenticatie.
+- De WiFi-instellingen moeten lokaal worden geconfigureerd in secrets.h.
+- Het bestand secrets.h wordt om veiligheidsredenen niet opgenomen in de Git-repository.
+- Nieuwe gebruikers moeten secrets.example.h gebruiken als configuratievoorbeeld.
+- De werking gedurende langere perioden is nog niet afzonderlijk getest.
+- De werking bij onverwachte netwerkonderbrekingen is nog niet afzonderlijk gevalideerd.
+
+### Opgeloste beperkingen
+
+- De draadloze ESP32 HTTP-communicatie is succesvol getest.
+- De volledige gegevensketen is succesvol getest voor de uitgevoerde testgevallen.
+- De SQLite-database behoudt meetgegevens na een herstart.
+- De WiFi-instellingen zijn gescheiden van de gedeelde programmeercode.
 
 ## 39. Openstaande werkzaamheden
 
-- [ ] Externe WiFi-antenne verkrijgen.
-- [ ] Draadloze HTTP-integratietest uitvoeren.
-- [ ] Volledige systeemtest uitvoeren.
+### Afgeronde werkzaamheden
+
+- [x] Draadloze HTTP-integratietest uitvoeren.
+- [x] Volledige systeemtest uitvoeren voor de geteste functies.
+- [x] SQLite-herstarttest uitvoeren.
+- [x] WiFi-instellingen beveiligen.
+- [x] ESP32-compilatietest uitvoeren.
+- [x] ESP32-uploadtest uitvoeren.
+- [x] Nieuwe integratietestbewijzen toevoegen.
+- [x] Programmeercode naar GitHub pushen.
+
+### Resterende werkzaamheden
+
 - [ ] Peer-code-review uitvoeren.
-- [ ] Nieuwe testbewijzen toevoegen.
+- [ ] De 19 Java-probleemmeldingen onderzoeken.
 - [ ] Diagrammen definitief controleren.
 - [ ] Documentatie actualiseren.
+- [ ] Alle testbewijzen en bestandsverwijzingen controleren.
+- [ ] Definitieve projectstructuur controleren.
 - [ ] Laatste Git-commit en push uitvoeren.
 - [ ] Definitief ZIP-bestand maken.
 - [ ] Project inleveren via Brightspace.
@@ -1080,24 +1136,92 @@ De analoge spanningsmeting, SPI-communicatie,
 IR-detectie en gecombineerde ESP32-uitlezing
 zijn succesvol getest.
 
-De Java-applicatie kan meetgegevens ontvangen,
-verwerken, opslaan en visualiseren.
+De ESP32 verstuurt meetgegevens via WiFi en HTTP
+naar de Java-applicatie. De HTTP-server ontvangt
+de gegevens met statuscode 200.
+
+De Java-applicatie verwerkt de meetgegevens,
+berekent de weerstand en visualiseert de
+resultaten in het dashboard en de grafiek.
 
 Alle 17 uitgevoerde Java-unit tests zijn geslaagd.
 
-De SQLite-database bewaart de meetgegevens en
-kan deze na het opnieuw starten van de
-applicatie ophalen.
+De SQLite-database slaat meetgegevens succesvol
+op en behoudt deze na een herstart.
 
-De ESP32 HTTP-software is succesvol gecompileerd.
+De WiFi-instellingen zijn ondergebracht in
+secrets.h. Dit bestand wordt uitgesloten van
+de Git-repository via .gitignore.
 
-De Java HTTP-server is succesvol getest via
-het lokale IPv4-adres van de computer.
+De compilatie, firmware-upload en draadloze
+integratietest zijn na deze wijziging opnieuw
+succesvol uitgevoerd.
 
-De volledige draadloze werking kan nog niet
-worden bevestigd vanwege de ontbrekende
-externe WiFi-antenne.
+De volledige gegevensketen functioneert voor
+alle uitgevoerde functionele testgevallen.
 
-Na uitvoering van de draadloze integratietest,
-volledige systeemtest en peer-code-review
-kan de definitieve projectstatus worden vastgesteld.
+De programmeercode en nieuwe testbewijzen zijn
+succesvol naar GitHub gepusht.
+
+Voordat het project definitief wordt ingeleverd,
+moeten de peer-code-review, Java-probleemmeldingen,
+diagrammen en documentatie nog worden gecontroleerd.
+
+### Eindstatus
+
+Functionele systeemtest: GESLAAGD
+
+Projectstatus: IN AFRONDING
+
+## 41. Beveiliging WiFi-instellingen
+
+### Doel
+
+Voorkomen dat persoonlijke WiFi-instellingen
+in de gedeelde GitHub-repository terechtkomen.
+
+### Uitgevoerde wijzigingen
+
+- secrets.h aangemaakt.
+- WiFi-instellingen verplaatst naar secrets.h.
+- secrets.h toegevoegd aan .gitignore.
+- secrets.example.h aangemaakt.
+- mainHTTP.cpp aangepast.
+
+### Testresultaten
+
+| Testonderdeel | Status |
+|---|---|
+| Uitsluiting via .gitignore | Geslaagd |
+| Configuratievoorbeeld | Geslaagd |
+| HTTP-compilatie | Geslaagd |
+| ESP32-firmware-upload | Geslaagd |
+| WiFi-verbinding | Geslaagd |
+| HTTP-statuscode 200 | Geslaagd |
+| Java-ontvangst | Geslaagd |
+| SQLite-opslag | Geslaagd |
+| GitHub-push | Geslaagd |
+
+### Conclusie
+
+De persoonlijke WiFi-instellingen worden lokaal
+bewaard en zijn gescheiden van de gedeelde
+programmeercode.
+
+De functionele werking is na de wijzigingen
+succesvol opnieuw getest.
+
+De volledige Git-geschiedenis is niet
+uitputtend gecontroleerd.
+
+### Status
+
+GESLAAGD VOOR DE UITGEVOERDE TESTS
+
+### Bewijsmateriaal
+
+![Compilatietest](ESP32_Secrets_Compilatietest.png)
+
+![Uploadtest](ESP32_Secrets_Upload_Succes.png)
+
+![Integratietest](ESP32_Secrets_Integratietest_Succes.png)

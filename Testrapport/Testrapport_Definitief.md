@@ -1225,3 +1225,37 @@ GESLAAGD VOOR DE UITGEVOERDE TESTS
 ![Uploadtest](ESP32_Secrets_Upload_Succes.png)
 
 ![Integratietest](ESP32_Secrets_Integratietest_Succes.png)
+
+## 42. Definitieve technische code-review
+
+### 42.1 Doel
+
+Het doel van de technische code-review is het controleren van de Java-programmeercode op functionaliteit, betrouwbaarheid, veiligheid, onderhoudbaarheid en objectgeoriënteerde programmeerprincipes.
+
+### 42.2 Gecontroleerde Java-klassen
+
+| Java-klasse | Status |
+|---|---|
+| Main.java | Gecontroleerd |
+| DatabaseManager.java | Gecontroleerd |
+| SlimmemeterServer.java | Gecontroleerd |
+| PostHandler.java | Gecontroleerd |
+| GetHandler.java | Gecontroleerd |
+| RequestHandler.java | Gecontroleerd |
+| SlimmemeterGUI.java | Gecontroleerd |
+| SpanningsGrafiek.java | Gecontroleerd |
+| Meting.java | Gecontroleerd |
+| SpanningsMeting.java | Gecontroleerd |
+| DetectieMeting.java | Gecontroleerd |
+| WeerstandCalculator.java | Gecontroleerd |
+
+### 42.3 Positieve bevindingen
+
+- Correcte toepassing van encapsulatie, abstractie, overerving en polymorfisme.
+- Validatie van spanningswaarden tussen 0 en 3,3 volt.
+- Bescherming tegen NaN en oneindige spanningswaarden.
+- Gebruik van PreparedStatement voor veilige SQL-invoer.
+- Automatisch sluiten van databaseverbindingen en uitvoerstromen.
+- Gesynchroniseerde toegang tot de gedeelde meetlijst.
+- Automatische vernieuwing van het grafische dashboard.
+- Beperking van de grafiek tot maximaal 100 zichtbare

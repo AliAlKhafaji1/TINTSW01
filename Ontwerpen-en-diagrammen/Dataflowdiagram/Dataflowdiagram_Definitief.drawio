@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Pagina-1" id="w17xsA1Q9oWrJUH-6zmR">
-    <mxGraphModel dx="399" dy="489" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1717" dy="1038" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -25,7 +25,7 @@
         <mxCell id="q7N1SXC7wlRFS_5Oa3l8-9" edge="1" parent="1" source="q7N1SXC7wlRFS_5Oa3l8-6" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="q7N1SXC7wlRFS_5Oa3l8-8" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="q7N1SXC7wlRFS_5Oa3l8-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;rounded=0;" value="&lt;b&gt;1.3&lt;/b&gt; Foat&lt;div&gt;omzetten naar 4 bytes&amp;nbsp;&lt;/div&gt;&lt;div&gt;(IEEE 754)&lt;/div&gt;" vertex="1">
+        <mxCell id="q7N1SXC7wlRFS_5Oa3l8-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;rounded=0;" value="&lt;b&gt;1.3&lt;/b&gt;&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Float omzetten naar 4 bytes (IEEE 754)&lt;/span&gt;" vertex="1">
           <mxGeometry height="95" width="95" x="796" y="227.5" as="geometry" />
         </mxCell>
         <mxCell id="q7N1SXC7wlRFS_5Oa3l8-11" edge="1" parent="1" source="q7N1SXC7wlRFS_5Oa3l8-8" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="q7N1SXC7wlRFS_5Oa3l8-10" value="">
@@ -38,7 +38,7 @@
         <mxCell id="q7N1SXC7wlRFS_5Oa3l8-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;rounded=0;" value="&lt;b&gt;1.4&lt;/b&gt;&lt;div&gt;SPI-data&lt;/div&gt;&lt;div&gt;ontvangen en reconstrueren&lt;/div&gt;" vertex="1">
           <mxGeometry height="95" width="95" x="1011" y="227.5" as="geometry" />
         </mxCell>
-        <mxCell id="q7N1SXC7wlRFS_5Oa3l8-13" edge="1" parent="1" source="q7N1SXC7wlRFS_5Oa3l8-10" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;dashed=1;" target="q7N1SXC7wlRFS_5Oa3l8-12" value="">
+        <mxCell id="q7N1SXC7wlRFS_5Oa3l8-13" edge="1" parent="1" source="q7N1SXC7wlRFS_5Oa3l8-10" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="q7N1SXC7wlRFS_5Oa3l8-12" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="q7N1SXC7wlRFS_5Oa3l8-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;rounded=0;" value="&lt;b&gt;1.6&lt;/b&gt;&lt;div&gt;Meetgegevens versturen via HTTP&lt;/div&gt;" vertex="1">
@@ -90,10 +90,10 @@
           <mxGeometry height="80" width="80" x="230" y="700" as="geometry" />
         </mxCell>
         <mxCell id="q7N1SXC7wlRFS_5Oa3l8-31" parent="1" style="whiteSpace=wrap;html=1;" value="&lt;b&gt;Gebruiker&lt;/b&gt;" vertex="1">
-          <mxGeometry height="60" width="120" x="568.5" y="710" as="geometry" />
+          <mxGeometry height="60" width="120" x="580" y="710" as="geometry" />
         </mxCell>
-        <mxCell id="q7N1SXC7wlRFS_5Oa3l8-36" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Meetgegevens ( HTTP over wifi)&lt;div&gt;(nog niet getest)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="50" width="95" x="904" y="420" as="geometry" />
+        <mxCell id="q7N1SXC7wlRFS_5Oa3l8-36" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;&lt;code&gt;&lt;font face=&quot;Helvetica&quot;&gt;Meetgegevens (HTTP over wifi) (succesvol getest)&lt;/font&gt;&lt;/code&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="50" width="120" x="891" y="420" as="geometry" />
         </mxCell>
         <mxCell id="q7N1SXC7wlRFS_5Oa3l8-37" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Verwerkte meting" vertex="1">
           <mxGeometry height="50" width="103.5" x="688.5" y="450" as="geometry" />
@@ -208,6 +208,27 @@
         </mxCell>
         <mxCell id="X_0dFbsC8NuUtp6b7ohk-22" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Opgeslagen metingen" vertex="1">
           <mxGeometry height="30" width="48" x="282" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="HKnVTujJba5lqtSd0DgT-4" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="270" y="820" as="sourcePoint" />
+            <mxPoint x="270" y="780" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HKnVTujJba5lqtSd0DgT-5" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="270" y="820" as="sourcePoint" />
+            <mxPoint x="640" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HKnVTujJba5lqtSd0DgT-6" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="q7N1SXC7wlRFS_5Oa3l8-31" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="640" y="820" as="sourcePoint" />
+            <mxPoint x="688.5" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HKnVTujJba5lqtSd0DgT-7" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;code&gt;&lt;font face=&quot;Helvetica&quot;&gt;Gevisualiseerde meetgegevens&lt;/font&gt;&lt;/code&gt;" vertex="1">
+          <mxGeometry height="30" width="170" x="386" y="820" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
